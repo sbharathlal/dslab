@@ -1,0 +1,339 @@
+
+#include <stdio.h>
+#include <stdlib.h>
+
+struct node
+{
+    int data;
+    struct node *next;
+};
+
+struct node *head = NULL;
+
+void createList()
+{
+    if (head == NULL)
+    {
+        int n;
+        printf("\nEnter the number of nodes: ");
+        scanf("%d", &n);
+
+        if (n != 0)
+        {
+            int data;
+            struct node *newnode, *temp;
+
+            newnode = malloc(sizeof(struct node));
+            newnode->next = NULL;
+            head = newnode;
+            temp = head;
+
+            printf("\nEnter number to be inserted: ");
+            scanf("%d", &data);
+            head->data = data;
+
+            for (int i = 2; i <= n; i++)
+            {
+                newnode = malloc(sizeof(struct node));
+                newnode->next = NULL;
+                temp->next = newnode;
+
+                printf("\nEnter number to be inserted: ");
+                scanf("%d", &data);
+                newnode->data = data;
+
+                temp = temp->next;
+            }
+        }
+
+        printf("\nThe list is created\n");
+    }
+    else
+        printf("\nThe list is already created\n");
+}
+
+void traverse()
+{
+    struct node *current;
+
+    if (head == NULL)
+        printf("\nList is empty\n");
+    else
+    {
+        current = head;
+
+        while (current != NULL)
+        {
+            printf("Data = %d\n", current->data);
+            current = current->next;
+        }
+    }
+}
+
+void insertAtFront()
+{
+    int num;
+    struct node *newnode;
+
+    newnode = malloc(sizeof(struct node));
+
+    printf("\nEnter number to be inserted: ");
+    scanf("%d", &num);
+
+    newnode->data = num;
+    newnode->next = head;
+    head = newnode;
+}
+
+void insertAtEnd()
+{
+    int num;
+    struct node *newnode, *current;
+
+    newnode = malloc(sizeof(struct node));
+
+    printf("\nEnter number to be inserted: ");
+    scanf("%d", &num);
+
+    newnode->next = NULL;
+    newnode->data = num;
+
+    if (head == NULL)
+    {
+        head = newnode;
+        return;
+    }
+
+    current = head;
+
+    while (current->next != NULL)
+    {
+        current = current->next;
+    }
+
+    current->next = newnode;
+}
+
+void insertAtPosition()
+{
+    struct node *current, *newnode;
+    int pos, num, i = 1;
+
+    newnode = malloc(sizeof(struct node));
+
+    printf("\nEnter position: ");
+    scanf("%d", &pos);
+
+    printf("\nEnter data: ");
+    scanf("%d", &num);
+
+    newnode->data = num;
+    newnode->next = NULL;
+
+    if (pos == 1)
+    {
+        newnode->next = head;
+        head = newnode;
+        return;
+    }
+
+    current = head;
+
+    while (i < pos - 1 && current != NULL)
+    {
+        current = current->next;
+        i++;
+    }
+
+    if (current == NULL)
+    {
+        printf("Invalid position\n");
+        free(newnode);
+        return;
+    }
+
+    newnode->next = current->next;
+    current->next = newnode;
+}
+
+void deleteFront()
+{
+    struct node *temp;
+
+    if (head == NULL)
+        printf("\nList is empty\n");
+    else
+    {
+        temp = head;
+        head = head->next;
+        free(temp);
+    }
+}
+
+void deleteEnd()
+{
+    struct node *temp, *current;
+
+    if (head == NULL)
+        printf("\nList is Empty\n");
+    else if (head->next == NULL)
+    {
+        free(head);
+        head = NULL;
+    }
+    else
+    {
+        current = head;
+
+        while (current->next->next != NULL)
+        {
+            current = current->next;
+        }
+
+        temp = current->next;
+        current->next = NULL;
+        free(temp);
+    }
+}
+
+void deletePosition()
+{
+    struct node *current, *temp;
+    int i = 1, pos;
+
+    if (head == NULL)
+        printf("\nList is empty\n");
+    else
+    {
+        printf("\nEnter index: ");
+        scanf("%d", &pos);
+
+        if (pos == 1)
+        {
+            temp = head;
+            head = head->next;
+            free(temp);
+            return;
+        }
+
+        current = head;
+
+        while (i < pos - 1 && current != NULL)
+        {
+            current = current->next;
+            i++;
+        }
+
+        if (current == NULL || current->next == NULL)
+        {
+            printf("Invalid position\n");
+            return;
+        }
+
+        temp = current->next;
+        current->next = temp->next;
+        free(temp);
+    }
+}
+
+void search()
+{
+    int found = -1;
+    struct node *current = head;
+
+    if (head == NULL)
+    {
+        printf("Linked list is empty\n");
+    }
+    else
+    {
+        printf("\nEnter the element you want to search: ");
+
+        int key;
+        scanf("%d", &key);
+
+        while (current != NULL)
+        {
+            if (current->data == key)
+            {
+                found = 1;
+                break;
+            }
+            else
+            {
+                current = current->next;
+            }
+        }
+
+        if (found == 1)
+            printf("Yes, %d is present in the list.\n", key);
+        else
+            printf("No, %d is not present in the list.\n", key);
+    }
+}
+
+int main()
+{
+    createList();
+
+    int choice;
+
+    while (1)
+    {
+        printf("\n1. To display list\n");
+        printf("2. For insertion at beginning\n");
+        printf("3. For insertion at end\n");
+        printf("4. For insertion at any position\n");
+        printf("5. For deletion of first element\n");
+        printf("6. For deletion of last element\n");
+        printf("7. For deletion of element at any position\n");
+        printf("8. Search an element\n");
+        printf("9. To exit\n");
+
+        printf("\nEnter Choice:\n");
+        scanf("%d", &choice);
+
+        switch (choice)
+        {
+            case 1:
+                traverse();
+                break;
+
+            case 2:
+                insertAtFront();
+                break;
+
+            case 3:
+                insertAtEnd();
+                break;
+
+            case 4:
+                insertAtPosition();
+                break;
+
+            case 5:
+                deleteFront();
+                break;
+
+            case 6:
+                deleteEnd();
+                break;
+
+            case 7:
+                deletePosition();
+                break;
+
+            case 8:
+                search();
+                break;
+
+            case 9:
+                exit(0);
+
+            default:
+                printf("Incorrect Choice\n");
+        }
+    }
+
+    return 0;
+}
