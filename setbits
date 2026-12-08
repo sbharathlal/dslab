@@ -1,0 +1,70 @@
+#include <stdio.h>
+
+int main()
+{
+    int a[50], b[50], c[50];
+    int n, i, ch;
+
+    printf("Enter number of elements in universal set: ");
+    scanf("%d", &n);
+
+    printf("Enter bit string for set A:\n");
+    for (i = 0; i < n; i++)
+    {
+        scanf("%d", &a[i]);
+    }
+
+    printf("Enter bit string for set B:\n");
+    for (i = 0; i < n; i++)
+    {
+        scanf("%d", &b[i]);
+    }
+
+    do
+    {
+        printf("\n1. Union\n2. Intersection\n3. A - B\n4. B - A\n5. Exit\n");
+        printf("Enter choice: ");
+        scanf("%d", &ch);
+
+        if (ch >= 1 && ch <= 4)
+        {
+            for (i = 0; i < n; i++)
+            {
+                if (ch == 1)
+                {
+                    c[i] = (a[i] || b[i]);
+                }
+                else if (ch == 2)
+                {
+                    c[i] = (a[i] && b[i]);
+                }
+                else if (ch == 3)
+                {
+                    c[i] = (a[i] && !b[i]);
+                }
+                else
+                {
+                    c[i] = (b[i] && !a[i]);
+                }
+            }
+
+            printf("Result bit string: ");
+            for (i = 0; i < n; i++)
+            {
+                printf("%d", c[i]);
+            }
+            printf("\n");
+        }
+        else if (ch == 5)
+        {
+            printf("Exiting...\n");
+        }
+        else
+        {
+            printf("Invalid choice\n");
+        }
+
+    } while (ch != 5);
+
+    return 0;
+}
