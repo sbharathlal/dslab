@@ -1,0 +1,226 @@
+#include <stdio.h>
+#include <stdlib.h>
+
+void insatbeg();
+void insatend();
+void insatpos();
+void display();
+void delete();
+
+typedef struct node
+{
+    int data;
+    struct node *next;
+} node;
+
+node *head = NULL;
+
+int main()
+{
+    int is_running = 1, ch;
+
+    while (is_running)
+    {
+        printf("\n1.Insert at beginning\n2.Insert at end\n");
+        printf("3.Insert at position\n4.Delete\n5.Display\n6.Exit\n");
+        printf("Enter your choice: ");
+        scanf("%d", &ch);
+
+        switch (ch)
+        {
+            case 1:
+                insatbeg();
+                break;
+
+            case 2:
+                insatend();
+                break;
+
+            case 3:
+                insatpos();
+                break;
+
+            case 4:
+                delete();
+                break;
+
+            case 5:
+                display();
+                break;
+
+            case 6:
+                is_running = 0;
+                break;
+
+            default:
+                printf("\nWrong Choice :(\n");
+        }
+    }
+
+    return 0;
+}
+
+void insatbeg()
+{
+    node *newnode;
+    newnode = (node *)malloc(sizeof(node));
+
+    int data;
+    printf("\nEnter the data to be added: ");
+    scanf("%d", &data);
+
+    newnode->data = data;
+
+    if (head == NULL)
+    {
+        head = newnode;
+        newnode->next = head;
+    }
+    else
+    {
+        node *current = head;
+
+        while (current->next != head)
+        {
+            current = current->next;
+        }
+
+        newnode->next = head;
+        head = newnode;
+        current->next = head;
+    }
+}
+
+void insatend()
+{
+    node *newnode;
+    newnode = (node *)malloc(sizeof(node));
+
+    int data;
+    printf("\nEnter the data to be added: ");
+    scanf("%d", &data);
+
+    newnode->data = data;
+    newnode->next = NULL;
+
+    if (head == NULL)
+    {
+        head = newnode;
+        newnode->next = head;
+    }
+    else
+    {
+        node *current = head;
+
+        while (current->next != head)
+        {
+            current = current->next;
+        }
+
+        current->next = newnode;
+        newnode->next = head;
+    }
+}
+
+void insatpos()
+{
+    node *newnode;
+    newnode = (node *)malloc(sizeof(node));
+
+    int data, pos;
+
+    printf("\nEnter the data to be added: ");
+    scanf("%d", &data);
+
+    newnode->data = data;
+
+    printf("\nEnter the position to insert the data: ");
+    scanf("%d", &pos);
+
+    if (head == NULL || pos == 1)
+    {
+        insatbeg();
+        free(newnode);
+        return;
+    }
+
+    node *current = head;
+
+    for (int i = 1; current->next != head && i < pos - 1; i++)
+    {
+        current = current->next;
+    }
+
+    newnode->next = current->next;
+    current->next = newnode;
+}
+
+void display()
+{
+    if (head == NULL)
+    {
+        printf("\n!!There are no nodes to display!!\n");
+        return;
+    }
+
+    node *current = head;
+
+    do
+    {
+        printf("%d ", current->data);
+        current = current->next;
+    } while (current != head);
+
+    printf("\n");
+}
+
+void delete()
+{
+    if (head == NULL)
+    {
+        printf("\n!!There are no nodes to delete!!\n");
+        return;
+    }
+
+    int pos;
+    printf("\nEnter the position to delete: ");
+    scanf("%d", &pos);
+
+    node *current = head;
+
+    if (pos == 1)
+    {
+        if (current->next == head)
+        {
+            free(current);
+            head = NULL;
+        }
+        else
+        {
+            while (current->next != head)
+            {
+                current = current->next;
+            }
+
+            node *temp = head;
+            head = head->next;
+            current->next = head;
+            free(temp);
+        }
+    }
+    else
+    {
+        for (int i = 1; current->next != head && i < pos - 1; i++)
+        {
+            current = current->next;
+        }
+
+        node *temp = current->next;
+
+        if (temp == head)
+            return;
+
+        current->next = temp->next;
+        free(temp);
+    }
+}
