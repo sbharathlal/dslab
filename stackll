@@ -1,0 +1,119 @@
+
+#include <stdio.h>
+#include <stdlib.h>
+
+struct node
+{
+    int data;
+    struct node *next;
+} *top = NULL;
+
+void push(int value);
+int pop();
+void display();
+
+int main()
+{
+    printf("\n----STACK USING LINKED LIST--- ");
+
+    int choice = 0;
+
+    while (choice != 4)
+    {
+        printf("\nOperations\n");
+        printf("1. Push\n2. Pop\n3. Display\n4. Exit\n\nSelect an operation: ");
+        scanf("%d", &choice);
+
+        switch (choice)
+        {
+            case 1:
+            {
+                int num;
+                printf("Enter element to push: ");
+                scanf("%d", &num);
+
+                push(num);
+                break;
+            }
+
+            case 2:
+                if (top == NULL)
+                {
+                    printf("Stack is empty!\n");
+                }
+                else
+                {
+                    int num = pop();
+                    printf("The popped element is: %d\n", num);
+                }
+                break;
+
+            case 3:
+                display();
+                break;
+
+            case 4:
+                printf("Exiting program. Goodbye!\n");
+                exit(0);
+                break;
+
+            default:
+                printf("Invalid choice! Please try again.\n");
+        }
+    }
+
+    return 0;
+}
+
+void push(int value)
+{
+    struct node *newNode;
+
+    newNode = (struct node *)malloc(sizeof(struct node));
+
+    if (newNode == NULL)
+    {
+        printf("Memory overflow!\n");
+    }
+    else
+    {
+        newNode->data = value;
+        newNode->next = top;
+        top = newNode;
+    }
+}
+
+int pop()
+{
+    struct node *deleteNode = top;
+
+    int element = deleteNode->data;
+
+    top = top->next;
+
+    free(deleteNode);
+
+    return element;
+}
+
+void display()
+{
+    if (top == NULL)
+    {
+        printf("Stack is empty!\n");
+    }
+    else
+    {
+        struct node *current = top;
+
+        printf("Stack elements: ");
+
+        while (current != NULL)
+        {
+            printf("%d ", current->data);
+            current = current->next;
+        }
+
+        printf("\n");
+    }
+}
