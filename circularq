@@ -1,0 +1,84 @@
+
+#include <stdio.h>
+
+#define SIZE 5
+
+int main()
+{
+    int que[SIZE], front = -1, rear = -1, i, ch, ele;
+
+    do
+    {
+        printf("\n1.Enqueue\n2.Dequeue\n3.Display\n4.Exit\n");
+        printf("Enter your choice: ");
+        scanf("%d", &ch);
+
+        switch (ch)
+        {
+            case 1:
+                if ((rear + 1) % SIZE == front)
+                    printf("Queue is full\n");
+                else
+                {
+                    printf("Enter element: ");
+                    scanf("%d", &ele);
+
+                    if (front == -1)
+                        front = rear = 0;
+                    else
+                        rear = (rear + 1) % SIZE;
+
+                    que[rear] = ele;
+
+                    printf("%d inserted\n", ele);
+                }
+                break;
+
+            case 2:
+                if (front == -1)
+                    printf("Queue is empty\n");
+                else
+                {
+                    printf("Removed element is %d\n", que[front]);
+
+                    if (front == rear)
+                        front = rear = -1;
+                    else
+                        front = (front + 1) % SIZE;
+                }
+                break;
+
+            case 3:
+                if (front == -1)
+                    printf("Queue is empty\n");
+                else
+                {
+                    printf("Queue elements are: ");
+                    i = front;
+
+                    while (1)
+                    {
+                        printf("%d ", que[i]);
+
+                        if (i == rear)
+                            break;
+
+                        i = (i + 1) % SIZE;
+                    }
+
+                    printf("\n");
+                }
+                break;
+
+            case 4:
+                printf("Thank You\n");
+                break;
+
+            default:
+                printf("Invalid choice\n");
+        }
+
+    } while (ch != 4);
+
+    return 0;
+}
